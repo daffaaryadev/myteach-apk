@@ -1,0 +1,138 @@
+# 📚 MyTeach
+
+MyTeach adalah aplikasi pembelajaran digital berbasis Flutter yang dirancang untuk membantu guru dan siswa dalam proses belajar mengajar secara modern, interaktif, dan terintegrasi dengan teknologi Artificial Intelligence (AI).
+
+Aplikasi ini menyediakan fitur pembuatan soal, rangkuman materi, peta konsep berbasis AI, ujian online, manajemen siswa, serta penyimpanan data menggunakan Firebase Cloud Firestore.
+
+## 🚀 Fitur Utama
+
+### 👨‍🏫 Guru
+
+* Login dan Registrasi
+* Dashboard Guru
+* Kelola Data Siswa
+* Membuat Soal Otomatis dengan AI
+* Membuat Rangkuman Materi dengan AI
+* Membuat Peta Konsep dengan AI
+* Bank Bahan Ajar
+* Publikasi Soal Online
+* QR Code Ujian
+* Monitoring Nilai Siswa
+
+### 👨‍🎓 Siswa
+
+* Login Siswa
+* Dashboard Siswa
+* Mengikuti Ujian Online
+* Scan QR Code Ujian
+* Melihat Nilai
+* Mengakses Peta Konsep Pembelajaran
+
+## 🤖 Integrasi Artificial Intelligence
+
+MyTeach memanfaatkan Google Gemini AI untuk membantu guru dalam:
+
+* Menyusun soal secara otomatis
+* Membuat rangkuman materi
+* Merancang peta konsep pembelajaran
+* Meningkatkan efisiensi persiapan pembelajaran
+
+## 🛠️ Teknologi yang Digunakan
+
+### Frontend
+
+* Flutter
+* Dart
+
+### Backend
+
+* Firebase Authentication
+* Cloud Firestore
+
+### AI Integration
+
+* Google Gemini AI
+
+### Development Tools
+
+* Git
+* GitHub
+* Visual Studio Code
+
+## 📂 Struktur Proyek
+
+```text
+lib/
+├── main.dart
+├── login_page.dart
+├── register_page.dart
+├── dashboard_guru_page.dart
+├── dashboard_siswa_page.dart
+├── buat_soal_page.dart
+├── buat_rangkuman_page.dart
+├── buat_peta_konsep_page.dart
+├── daftar_siswa_page.dart
+├── onlinekan_soal_page.dart
+├── qr_soal_page.dart
+├── scan_qr_page.dart
+├── siswa_ujian_page.dart
+├── siswa_nilai_page.dart
+└── firebase_options.dart
+```
+
+## ⚙️ Instalasi
+
+Clone repository:
+
+```bash
+git clone https://github.com/daffaaryadev/myteach-apk.git
+```
+
+Masuk ke folder project:
+
+```bash
+cd myteach-apk
+```
+
+Install dependency:
+
+```bash
+flutter pub get
+```
+
+Jalankan aplikasi:
+
+```bash
+flutter run
+```
+
+## 🔥 Konfigurasi Firebase
+
+1. Buat project Firebase.
+2. Tambahkan aplikasi Android.
+3. Download file `google-services.json`.
+4. Simpan pada folder:
+
+```text
+android/app/google-services.json
+```
+
+5. Jalankan konfigurasi FlutterFire:
+
+```bash
+flutterfire configure
+```
+
+## 🎯 Tujuan Pengembangan
+
+MyTeach dikembangkan untuk mendukung transformasi digital pendidikan dengan memanfaatkan teknologi mobile dan kecerdasan buatan guna meningkatkan efektivitas pembelajaran bagi guru dan siswa.
+
+## 👨‍💻 Pengembang
+
+**Daffa Arya Deva**
+
+Mahasiswa Teknologi Informasi & Flutter Developer
+
+## 📄 Lisensi
+
+Project ini dikembangkan untuk kebutuhan pembelajaran, penelitian, dan pengembangan teknologi pendidikan.
