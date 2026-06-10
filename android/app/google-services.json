@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "500644475038",
+    "project_id": "my-teach-6a09e",
+    "storage_bucket": "my-teach-6a09e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:500644475038:android:cdc4324d835f2dd0424b8f",
+        "android_client_info": {
+          "package_name": "com.example.my_teach"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB8a1DF8un8f8Ac1MxeBD9CAfhBHvqFX1g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

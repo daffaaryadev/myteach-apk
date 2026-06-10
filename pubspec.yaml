@@ -1,0 +1,42 @@
+name: apktest1
+description: "A new Flutter project"
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.7.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  flutter_animate: ^4.5.0
+  cupertino_icons: ^1.0.8
+
+  firebase_core: ^4.9.0
+  cloud_firestore: ^6.4.1
+  shared_preferences: ^2.5.0
+
+  qr_flutter: ^4.1.0
+  mobile_scanner: ^5.1.1
+
+  intl: ^0.20.2
+
+  pdf: ^3.12.0
+  printing: ^5.14.3
+
+  path_provider: ^2.1.4
+  permission_handler: ^11.3.1
+  google_generative_ai: ^0.4.7
+  firebase_auth: ^6.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
