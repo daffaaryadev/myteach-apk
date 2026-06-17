@@ -58,6 +58,13 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FD),
@@ -70,20 +77,53 @@ class _LoginPageState extends State<LoginPage> {
                   key: _formKey,
                   child: Column(
                     children: [
-                      // Header
-                      const Icon(Icons.psychology_alt, size: 80, color: Colors.indigo)
+                      // ==================== HEADER & BRANDING ====================
+                      const Icon(Icons.psychology_alt, size: 85, color: Colors.indigo)
                           .animate().scale(duration: 600.ms, curve: Curves.easeOutBack),
-                      const SizedBox(height: 20),
-                      const Text("Selamat Datang", style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold))
-                          .animate().fadeIn(delay: 300.ms),
-
-                      const SizedBox(height: 40),
+                      const SizedBox(height: 12),
                       
-                      // Inputs
+                      // Judul Aplikasi Utama
+                      const Text(
+                        "MyTeach",
+                        style: TextStyle(
+                          fontSize: 36, 
+                          fontWeight: FontWeight.bold, 
+                          color: Colors.indigo,
+                          letterSpacing: 1.5,
+                        ),
+                      ).animate().fadeIn(delay: 200.ms).slideY(begin: 0.2, curve: Curves.easeOutQuad),
+                      
+                      // Slogan Aplikasi
+                      const Text(
+                        "Cerdas Mengajar, Mudah Menguji bersama AI",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 14, 
+                          color: Colors.grey, 
+                          fontStyle: FontStyle.italic,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ).animate().fadeIn(delay: 400.ms),
+                      
+                      const SizedBox(height: 24),
+                      const Divider(color: Colors.black12, thickness: 1, indent: 40, endIndent: 40),
+                      const SizedBox(height: 16),
+                      
+                      // Sub-teks Selamat Datang
+                      const Text(
+                        "Selamat Datang", 
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: Color(0xFF2D3436)),
+                      ).animate().fadeIn(delay: 500.ms),
+
+                      const SizedBox(height: 32),
+                      
+                      // ==================== INPUT FIELDS ====================
                       TextFormField(
                         controller: _emailController,
+                        keyboardType: TextInputType.emailAddress,
                         decoration: _inputDecor("Email", Icons.email_outlined),
-                      ).animate().fadeIn(delay: 400.ms).slideX(begin: -0.1),
+                        validator: (v) => v == null || v.isEmpty ? "Email wajib diisi" : null,
+                      ).animate().fadeIn(delay: 600.ms).slideX(begin: -0.05),
                       
                       const SizedBox(height: 16),
                       
@@ -91,23 +131,37 @@ class _LoginPageState extends State<LoginPage> {
                         controller: _passwordController,
                         obscureText: _obscurePassword,
                         decoration: _inputDecor("Password", Icons.lock_outline, isPassword: true),
-                      ).animate().fadeIn(delay: 500.ms).slideX(begin: -0.1),
+                        validator: (v) => v == null || v.isEmpty ? "Password wajib diisi" : null,
+                      ).animate().fadeIn(delay: 700.ms).slideX(begin: -0.05),
 
-                      const SizedBox(height: 30),
+                      const SizedBox(height: 32),
                       
-                      // Button
+                      // ==================== BUTTONS ====================
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton(
                           onPressed: _prosesLogin,
-                          style: ElevatedButton.styleFrom(backgroundColor: Colors.indigo, padding: const EdgeInsets.all(16)),
-                          child: const Text("Masuk", style: TextStyle(color: Colors.white)),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.indigo, 
+                            padding: const EdgeInsets.all(18),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                            elevation: 0,
+                          ),
+                          child: const Text(
+                            "Masuk ke Dashboard", 
+                            style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                          ),
                         ),
-                      ).animate().fadeIn(delay: 600.ms),
+                      ).animate().fadeIn(delay: 800.ms),
+
+                      const SizedBox(height: 16),
 
                       TextButton(
                         onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const RegisterPage())),
-                        child: const Text("Belum punya akun? Daftar"),
+                        child: const Text(
+                          "Belum punya akun? Daftar di sini", 
+                          style: TextStyle(color: Colors.indigo, fontWeight: FontWeight.w600),
+                        ),
                       ),
                     ],
                   ),
@@ -123,8 +177,14 @@ class _LoginPageState extends State<LoginPage> {
       fillColor: Colors.white,
       labelText: label,
       prefixIcon: Icon(icon),
-      suffixIcon: isPassword ? IconButton(icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility), onPressed: () => setState(() => _obscurePassword = !_obscurePassword)) : null,
+      suffixIcon: isPassword 
+          ? IconButton(
+              icon: Icon(_obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined), 
+              onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+            ) 
+          : null,
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
     );
   }
 }

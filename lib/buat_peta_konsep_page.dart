@@ -19,9 +19,9 @@ class _BuatPetaKonsepPageState extends State<BuatPetaKonsepPage> {
   bool _isAiLoading = false; 
 
   // ===========================================================================
-  // PENTING: Paste kembali API KEY Gemini kamu yang sukses tadi di bawah ini!
+  // PENTING:API KEY Gemini
   // ===========================================================================
-  final String _geminiApiKey = "";
+  final String _geminiApiKey = "AQ.Ab8RN6IcAt5RvXcQCA9p-uGYv50lEBPrXmS9aL1PyacWkMNy7Q";
 
   // FUNGSI UTAMA INTEGRASI GEMINI AI UNTUK PETA KONSEP
   Future<void> _generatePetaKonsepDenganAI() async {

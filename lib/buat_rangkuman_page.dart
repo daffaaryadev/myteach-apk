@@ -19,9 +19,9 @@ class _BuatRangkumanPageState extends State<BuatRangkumanPage> {
   bool _isAiLoading = false; // Loading khusus saat AI sedang berpikir
 
   // ===========================================================================
-  // PENTING: Ganti teks di bawah ini dengan API KEY Gemini asli milikmu!
+  // PENTING: API KEY Gemini
   // ===========================================================================
-  final String _geminiApiKey = "";
+  final String _geminiApiKey = "AQ.Ab8RN6IcAt5RvXcQCA9p-uGYv50lEBPrXmS9aL1PyacWkMNy7Q";
 
   // FUNGSI UTAMA INTEGRASI GEMINI AI
   Future<void> _buatRangkumanOtomatisDenganAI() async {

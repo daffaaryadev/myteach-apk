@@ -34,9 +34,9 @@ class _BuatSoalPageState extends State<BuatSoalPage> {
   String _referensiSoalAi = ""; 
 
   // ===========================================================================
-  // PENTING: Salin kembali API KEY Gemini kamu yang sukses kemarin di bawah ini!
+  // PENTING: API KEY Gemini 
   // ===========================================================================
-  final String _geminiApiKey = "";
+  final String _geminiApiKey = "AQ.Ab8RN6IcAt5RvXcQCA9p-uGYv50lEBPrXmS9aL1PyacWkMNy7Q";
 
   // FUNGSI ASISTEN AI (Meminta format khusus agar mudah dipotong otomatis)
   Future<void> _cariReferensiSoalDenganAI() async {
