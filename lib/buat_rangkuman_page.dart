@@ -21,7 +21,7 @@ class _BuatRangkumanPageState extends State<BuatRangkumanPage> {
   // ===========================================================================
   // PENTING: API KEY Gemini
   // ===========================================================================
-  final String _geminiApiKey = "AQ.Ab8RN6IcAt5RvXcQCA9p-uGYv50lEBPrXmS9aL1PyacWkMNy7Q";
+  final String _geminiApiKey = "AQ.Ab8RN6KEOlXR7_TeLWyBCKUzZpUbcQ5pqol4w-gthueushFxdg";
 
   // FUNGSI UTAMA INTEGRASI GEMINI AI
   Future<void> _buatRangkumanOtomatisDenganAI() async {

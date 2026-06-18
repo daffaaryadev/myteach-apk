@@ -22,39 +22,73 @@ class _LoginPageState extends State<LoginPage> {
   bool _isLoading = false;
   bool _obscurePassword = true;
 
-  // FUNGSI LOGIN
+  // FUNGSI LOGIN (SUDAH DI-FIX TOTAL)
   Future<void> _prosesLogin() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _isLoading = true);
 
     try {
+      // 1. Proses autentikasi ke Firebase Auth
       UserCredential userCredential = await FirebaseAuth.instance.signInWithEmailAndPassword(
         email: _emailController.text.trim(),
         password: _passwordController.text.trim(),
       );
 
+      // 2. Ambil dokumen user dari Firestore berdasarkan UID
       DocumentSnapshot userDoc = await FirebaseFirestore.instance
           .collection('users')
           .doc(userCredential.user!.uid)
           .get();
 
-      if (userDoc.exists && mounted) {
+      if (!mounted) return;
+
+      // 3. Validasi apakah data user ada di Firestore
+      if (userDoc.exists) {
         String role = (userDoc.data() as Map<String, dynamic>)['role'] ?? 'siswa';
         
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => role == 'guru' ? const DashboardGuruPage() : const DashboardSiswaPage()),
-        );
+        // Cetak di Debug Console untuk melacak keberhasilan alur
+        print("Login Sukses! UID: ${userCredential.user!.uid}, Role: $role"); 
+
+        // Navigasi berdasarkan role (di-lowercase agar aman dari sensitivitas huruf kapital)
+        if (role.toLowerCase() == 'guru') {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => const DashboardGuruPage()),
+          );
+        } else {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => const DashboardSiswaPage()),
+          );
+        }
+      } else {
+        // Kasus: Akun ada di Firebase Auth tapi datanya tidak ada di Firestore
+        print("Error: UID ditemukan di Auth, tapi dokumen kosong di Firestore.");
+        _tampilkanSnackbar("Data profil akun tidak ditemukan di Firestore!", Colors.orange);
       }
+
     } on FirebaseAuthException catch (e) {
+      // Menangkap error spesifik login (Email/Password salah, Akun ke-banned, dll)
+      print("Firebase Auth Error: ${e.code}");
       _tampilkanSnackbar(e.message ?? "Gagal login", Colors.red);
+    } catch (e) {
+      // Menangkap seluruh error eksternal (Firestore diblokir, internet RTO, dll)
+      print("Error Sistem/Firestore: $e");
+      _tampilkanSnackbar("Terjadi kesalahan sistem: $e", Colors.red);
     } finally {
+      // Memastikan loading dimatikan dalam kondisi apa pun
       if (mounted) setState(() => _isLoading = false);
     }
   }
 
   void _tampilkanSnackbar(String teks, Color warna) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(teks), backgroundColor: warna));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(teks), 
+        backgroundColor: warna,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
 
   @override
@@ -82,7 +116,7 @@ class _LoginPageState extends State<LoginPage> {
                           .animate().scale(duration: 600.ms, curve: Curves.easeOutBack),
                       const SizedBox(height: 12),
                       
-                      // Judul Aplikasi Utama
+                      // Judul Utama
                       const Text(
                         "MyTeach",
                         style: TextStyle(
@@ -93,7 +127,7 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ).animate().fadeIn(delay: 200.ms).slideY(begin: 0.2, curve: Curves.easeOutQuad),
                       
-                      // Slogan Aplikasi
+                      // Slogan
                       const Text(
                         "Cerdas Mengajar, Mudah Menguji bersama AI",
                         textAlign: TextAlign.center,
@@ -109,7 +143,6 @@ class _LoginPageState extends State<LoginPage> {
                       const Divider(color: Colors.black12, thickness: 1, indent: 40, endIndent: 40),
                       const SizedBox(height: 16),
                       
-                      // Sub-teks Selamat Datang
                       const Text(
                         "Selamat Datang", 
                         style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: Color(0xFF2D3436)),
@@ -157,7 +190,10 @@ class _LoginPageState extends State<LoginPage> {
                       const SizedBox(height: 16),
 
                       TextButton(
-                        onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const RegisterPage())),
+                        onPressed: () => Navigator.push(
+                          context, 
+                          MaterialPageRoute(builder: (context) => const RegisterPage()),
+                        ),
                         child: const Text(
                           "Belum punya akun? Daftar di sini", 
                           style: TextStyle(color: Colors.indigo, fontWeight: FontWeight.w600),

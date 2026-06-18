@@ -48,7 +48,7 @@ class _DaftarSiswaPageState extends State<DaftarSiswaPage> {
                 const SizedBox(height: 10),
                 TextField(
                   controller: _nisnController,
-                  enabled: !isEditing, // <--- FIX: Jika edit, NISN tidak boleh diganti agar ID Firestore tidak rusak
+                  enabled: !isEditing, // Jika edit, NISN tidak boleh diganti agar ID Firestore tidak rusak
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(
                     labelText: "NISN / ID Siswa (NIM)", 
@@ -85,6 +85,13 @@ class _DaftarSiswaPageState extends State<DaftarSiswaPage> {
                   return;
                 }
 
+                // Tampilkan loading indikator saat mengecek & menyimpan data
+                showDialog(
+                  context: context,
+                  barrierDismissible: false,
+                  builder: (context) => const Center(child: CircularProgressIndicator(color: Colors.purple)),
+                );
+
                 final dataSiswa = {
                   'nama': namaInput,
                   'nisn': nisnInput,
@@ -94,10 +101,29 @@ class _DaftarSiswaPageState extends State<DaftarSiswaPage> {
 
                 try {
                   if (!isEditing) {
-                    // FIX UTAMA: Simpan menggunakan nama koleksi 'siswa' dan ID dokumen memakai nisnInput
+                    // 🔍 [FIX UTAMA]: Cek terlebih dahulu apakah NISN sudah terdaftar di Firestore
+                    DocumentSnapshot cekNisn = await FirebaseFirestore.instance
+                        .collection('siswa')
+                        .doc(nisnInput)
+                        .get();
+
+                    if (cekNisn.exists) {
+                      if (context.mounted) {
+                        Navigator.pop(context); // Tutup loading indikator
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text("Gagal! NISN sudah terdaftar atau tidak boleh sama."),
+                            backgroundColor: Colors.orange,
+                          ),
+                        );
+                      }
+                      return; // Menghentikan eksekusi kode (tidak jadi simpan)
+                    }
+
+                    // Jika NISN belum terdaftar, simpan data baru
                     await FirebaseFirestore.instance
-                        .collection('siswa') // <--- Disamakan dengan halaman siswa
-                        .doc(nisnInput)     // <--- ID dokumen menjadi nomor NISN/NIM siswa langsung
+                        .collection('siswa')
+                        .doc(nisnInput)
                         .set(dataSiswa);
                   } else {
                     // Update data lama berdasarkan ID dokumen (NISN)
@@ -107,13 +133,18 @@ class _DaftarSiswaPageState extends State<DaftarSiswaPage> {
                         .update(dataSiswa);
                   }
 
-                  if (context.mounted) Navigator.pop(context);
+                  if (context.mounted) {
+                    Navigator.pop(context); // Tutup loading indikator
+                    Navigator.pop(context); // Tutup dialog Form Siswa
+                  }
+                  
                   _namaController.clear();
                   _nisnController.clear();
                   _kelasController.clear();
                 } catch (e) {
+                  if (context.mounted) Navigator.pop(context); // Tutup loading indikator jika error
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text("Gagal menyimpan data: $e")),
+                    SnackBar(content: Text("Gagal menyimpan data: $e"), backgroundColor: Colors.red),
                   );
                 }
               },
@@ -140,7 +171,6 @@ class _DaftarSiswaPageState extends State<DaftarSiswaPage> {
             style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
             onPressed: () async {
               Navigator.pop(context);
-              // Menggunakan nama koleksi yang baru 'siswa'
               await FirebaseFirestore.instance.collection('siswa').doc(docId).delete();
             },
             child: const Text("Hapus", style: TextStyle(color: Colors.white)),
@@ -159,7 +189,6 @@ class _DaftarSiswaPageState extends State<DaftarSiswaPage> {
         iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: StreamBuilder<QuerySnapshot>(
-        // Menggunakan nama koleksi 'siswa' agar sinkron dengan halaman login siswa
         stream: FirebaseFirestore.instance.collection('siswa').snapshots(),
         builder: (context, snapshot) {
           if (snapshot.hasError) return Center(child: Text("Error: ${snapshot.error}"));
